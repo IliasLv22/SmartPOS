@@ -8,24 +8,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0D0D0D;
-    --ink-2:#1A1A1A;
-    --paper:#FFFFFF;
-    --paper-2:#F5F5F5;
+    --ink:#060606;
+    --ink-2:#151515;
+    --paper:#FFFDFB;
+    --paper-2:#F7F2EB;
     --brass:#D81E2C;
-    --brass-light:#E8434F;
+    --brass-light:#FF3B4A;
     --terracotta:#A30E1A;
     --emerald:#000000;
-    --text-dark:#111111;
+    --accent:#FF5A3C;
+    --accent-2:#FFB347;
+    --accent-soft:rgba(255,90,60,.16);
+    --accent-deep:#FF2D2D;
+    --text-dark:#121212;
     --text-light:#FFFFFF;
-    --muted:#555555;
+    --muted:#5F5A56;
     --radius:16px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
   body{
     font-family:'Tajawal', sans-serif;
-    background:var(--paper);
+    background:linear-gradient(135deg, #fff8f1 0%, #fffdfb 45%, #fff2e8 100%);
     color:var(--text-dark);
     line-height:1.7;
     overflow-x:hidden;
@@ -44,12 +48,12 @@
   }
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:10px;
-    padding:16px 30px; border-radius:12px; font-weight:800; font-size:16px;
-    transition:transform .15s ease, box-shadow .15s ease; white-space:nowrap;
+    padding:16px 30px; border-radius:14px; font-weight:800; font-size:16px;
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease; white-space:nowrap;
   }
   .btn:active{transform:scale(.97);}
-  .btn-brass{background:var(--brass); color:var(--ink); box-shadow:0 8px 24px rgba(216,30,44,.35);}
-  .btn-brass:hover{background:var(--brass-light); box-shadow:0 10px 28px rgba(216,30,44,.5);}
+  .btn-brass{background:linear-gradient(135deg,var(--accent),var(--brass)); color:#fff; box-shadow:0 12px 28px rgba(216,30,44,.28);}
+  .btn-brass:hover{filter:brightness(1.06); box-shadow:0 14px 32px rgba(216,30,44,.38);}
   .btn-outline{background:transparent; border:2px solid rgba(255,255,255,.4); color:var(--text-light);}
   .btn-outline:hover{border-color:var(--brass); color:var(--brass);}
   .btn-emerald{background:var(--emerald); color:#fff; box-shadow:0 8px 24px rgba(0,0,0,.35);}
@@ -59,12 +63,13 @@
   /* ===== TOP BAR ===== */
   .topbar{
     position:sticky; top:0; z-index:50;
-    background:rgba(13,13,13,.92); backdrop-filter:blur(8px);
-    border-bottom:1px solid rgba(216,30,44,.25);
+    background:rgba(8,8,8,.86); backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
   }
   .topbar-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:1140px; margin:0 auto;}
   .logo{display:flex; align-items:center; gap:10px; color:var(--text-light); font-weight:900; font-size:20px;}
-  .logo-mark{width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,var(--brass),var(--terracotta)); display:flex; align-items:center; justify-content:center; font-family:'Cairo'; font-weight:900; color:var(--ink); font-size:16px;}
+  .logo-mark{width:36px; height:36px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--brass)); display:flex; align-items:center; justify-content:center; font-family:'Cairo'; font-weight:900; color:#fff; font-size:16px; box-shadow:0 8px 20px rgba(255,90,60,.25);}
   .topbar .btn{padding:10px 18px; font-size:14px;}
 
   /* ===== HERO ===== */
@@ -85,9 +90,9 @@
     pointer-events:none;
   }
   .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center; position:relative; z-index:1;}
-  .hero h1{font-size:44px; font-weight:900; line-height:1.35; margin-bottom:20px;}
+  .hero h1{font-size:46px; font-weight:900; line-height:1.3; margin-bottom:20px; letter-spacing:-.02em;}
   .hero h1 span{color:var(--brass);}
-  .hero p.lead{font-size:18px; color:rgba(255,255,255,.8); margin-bottom:30px; max-width:520px;}
+  .hero p.lead{font-size:18px; color:rgba(255,255,255,.82); margin-bottom:30px; max-width:540px;}
   .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:20px;}
   .hero-icons{
     display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px;
@@ -135,6 +140,66 @@
   }
   .receipt-live{font-size:11px; color:var(--emerald); font-weight:700; text-align:center; margin-top:8px; font-family:'Tajawal';}
   .receipt-live::before{content:'● '; }
+
+  /* ===== HERO ENHANCEMENT ===== */
+  .hero{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(255,90,60,.30) 0%, transparent 28%),
+      radial-gradient(circle at 85% 10%, rgba(255,179,71,.24) 0%, transparent 36%),
+      linear-gradient(125deg, #090909 0%, #15110f 48%, #0c0a0a 100%);
+    padding:70px 0 100px;
+  }
+  .hero h1 span{color:var(--accent);}
+  .hero-icon{
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 12px 30px rgba(0,0,0,.18);
+    background:linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+  }
+  .hero-icon span{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#fff;
+  }
+  .receipt-wrap{display:flex; justify-content:center; position:relative;}
+  .receipt-shell{
+    position:relative; max-width:332px; padding:18px 16px 16px; border-radius:28px;
+    background:linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.05));
+    border:1px solid rgba(255,255,255,.18); box-shadow:0 26px 70px rgba(0,0,0,.28);
+  }
+  .receipt-shell::before{
+    content:''; position:absolute; inset:-1px; border-radius:26px;
+    background:linear-gradient(120deg, rgba(255,90,60,.25), transparent, rgba(255,179,71,.22));
+    filter:blur(20px); z-index:0;
+  }
+  .receipt-chip{
+    position:absolute; top:-12px; left:16px; z-index:3;
+    background:linear-gradient(135deg,var(--accent-deep),var(--accent),var(--accent-2));
+    color:#fff; padding:8px 12px; border-radius:999px; font-size:12px; font-weight:800;
+    box-shadow:0 10px 24px rgba(255,90,60,.30);
+  }
+  .receipt-chip.secondary{
+    top:auto; bottom:-12px; left:auto; right:16px;
+    background:rgba(255,255,255,.16); color:var(--text-light); border:1px solid rgba(255,255,255,.22);
+  }
+  .receipt{position:relative; z-index:2;}
+  .pain-card, .feat-card{
+    position:relative; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease;
+    border:1px solid rgba(17,17,17,.05);
+  }
+  .pain-card::before, .feat-card::before{
+    content:''; position:absolute; inset:auto auto 0 0; width:100%; height:4px;
+    background:linear-gradient(90deg,var(--accent-deep),var(--accent),transparent);
+  }
+  .pain-card:hover, .feat-card:hover{transform:translateY(-6px); box-shadow:0 24px 46px rgba(13,13,13,.14);}
+  .pain-icon, .feat-icon{
+    display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px;
+    border-radius:14px; margin-bottom:14px;
+    background:linear-gradient(135deg, rgba(255,90,60,.18), rgba(255,179,71,.28));
+    color:var(--accent);
+    box-shadow:0 10px 22px rgba(255,90,60,.12);
+  }
+  .pain-icon svg, .feat-icon svg{width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+  .section-head h2{font-size:32px; line-height:1.3; text-shadow:0 2px 10px rgba(216,30,44,.08);}
 
   /* ===== SECTION HELPERS ===== */
   section{padding:80px 0;}
@@ -194,7 +259,7 @@
   .testi-author span{font-size:12.5px; color:var(--muted);}
 
   /* ===== PRICING / OFFER ===== */
-  .offer{background:linear-gradient(135deg,#2A0A0A,var(--ink)); color:var(--text-light); border-radius:24px; padding:46px; position:relative; overflow:hidden;}
+  .offer{background:linear-gradient(135deg,#2a0d0d 0%, #140909 45%, #0d0d0d 100%); color:var(--text-light); border-radius:24px; padding:46px; position:relative; overflow:hidden; box-shadow:0 22px 50px rgba(0,0,0,.16);}
   .offer::before{content:''; position:absolute; width:320px; height:320px; background:radial-gradient(circle, rgba(216,30,44,.25), transparent 70%); top:-100px; left:-100px;}
   .offer-inner{position:relative; z-index:1; display:grid; grid-template-columns:1fr auto; gap:30px; align-items:center;}
   .offer h2{font-size:28px; margin-bottom:10px;}
@@ -212,8 +277,9 @@
   /* ===== FUNNEL FORM ===== */
   .funnel{background:var(--paper-2);}
   .funnel-box{
-    max-width:600px; margin:0 auto; background:#fff; border-radius:22px;
-    box-shadow:0 20px 60px rgba(13,13,13,.12); overflow:hidden;
+    max-width:620px; margin:0 auto; background:#fff; border-radius:24px;
+    box-shadow:0 24px 70px rgba(13,13,13,.12); overflow:hidden;
+    border:1px solid rgba(17,17,17,.05);
   }
   .funnel-progress{display:flex; background:var(--paper);}
   .funnel-progress .bar{flex:1; height:6px; background:var(--paper-2); position:relative;}
@@ -283,6 +349,160 @@
     .hero h1{font-size:32px;}
   }
 </style>
+<style>
+  :root{
+    --ink:#060814;
+    --ink-2:#0e1728;
+    --paper:#f8fbff;
+    --paper-2:#eef4ff;
+    --brass:#ff3b4a;
+    --brass-light:#ff6a4d;
+    --terracotta:#ff7a3d;
+    --emerald:#00d4ff;
+    --accent:#ff5a36;
+    --accent-2:#ffb347;
+    --accent-3:#6ee7f9;
+    --text-dark:#0d1220;
+    --text-light:#f8fafc;
+    --muted:#64748b;
+    --radius:22px;
+  }
+
+  body{
+    background:
+      radial-gradient(circle at top left, rgba(255,90,54,.22), transparent 30%),
+      radial-gradient(circle at 85% 0%, rgba(110,231,249,.16), transparent 24%),
+      linear-gradient(135deg, #040816 0%, #0b1222 45%, #090d17 100%);
+    color:var(--text-light);
+    position:relative;
+    min-height:100vh;
+  }
+
+  body::before, body::after{
+    content:''; position:fixed; width:360px; height:360px; border-radius:50%; filter:blur(90px); z-index:-2; pointer-events:none;
+    animation:floatOrb 14s ease-in-out infinite;
+  }
+  body::before{top:-120px; left:-80px; background:rgba(255,90,54,.16);}
+  body::after{bottom:-100px; right:-60px; background:rgba(110,231,249,.14); animation-delay:-7s;}
+  @keyframes floatOrb{0%,100%{transform:translate3d(0,0,0) scale(1);} 50%{transform:translate3d(20px,25px,0) scale(1.04);}}
+
+  .container{max-width:1180px; padding:0 24px;}
+
+  .eyebrow{
+    color:#fff; background:linear-gradient(135deg, rgba(255,90,54,.95), rgba(255,179,71,.95));
+    box-shadow:0 10px 24px rgba(255,90,54,.22);
+    border-radius:999px;
+  }
+
+  .btn{
+    border-radius:999px; position:relative; overflow:hidden;
+  }
+  .btn::before{content:''; position:absolute; inset:0; background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.28) 50%, transparent 100%); transform:translateX(-120%); transition:transform .6s ease;}
+  .btn:hover::before{transform:translateX(120%);} 
+  .btn-brass{background:linear-gradient(135deg,var(--accent),var(--brass)); color:#fff; box-shadow:0 14px 30px rgba(255,90,54,.28);}
+  .btn-brass:hover{filter:brightness(1.05); box-shadow:0 18px 36px rgba(255,90,54,.36);}
+  .btn-outline{background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(10px);}
+  .btn-outline:hover{border-color:rgba(255,179,71,.55); color:#fff;}
+  .btn-emerald{background:linear-gradient(135deg,var(--emerald),#2dd4bf); color:#06202b; box-shadow:0 12px 26px rgba(0,212,255,.24);}
+
+  .topbar{
+    background:rgba(4,8,18,.72); backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    box-shadow:0 10px 30px rgba(0,0,0,.16);
+  }
+  .logo-mark{width:38px; height:38px; border-radius:14px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 10px 24px rgba(255,90,54,.26);}
+
+  .hero{
+    padding:78px 0 96px;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(255,90,54,.22), transparent 28%),
+      radial-gradient(circle at 85% 10%, rgba(110,231,249,.16), transparent 30%),
+      linear-gradient(135deg, #060a14 0%, #101524 45%, #080b14 100%);
+  }
+  .hero::before, .hero::after{
+    content:''; position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; opacity:.9;
+  }
+  .hero::before{width:280px; height:280px; top:-60px; right:-40px; background:rgba(255,90,54,.16);}
+  .hero::after{width:220px; height:220px; bottom:-80px; left:-30px; background:rgba(110,231,249,.14);}
+  .hero h1{font-size:48px; text-shadow:0 10px 30px rgba(0,0,0,.2);}
+  .hero h1 span{color:var(--accent-3);}
+  .hero p.lead{color:rgba(255,255,255,.84);}
+  .hero-icon{
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(8px);
+  }
+  .hero-icon span{background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff;}
+  .trust-item b{color:var(--accent-3);}
+
+  .receipt-shell{
+    background:linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+    border:1px solid rgba(255,255,255,.18); box-shadow:0 28px 70px rgba(0,0,0,.28);
+    transform:perspective(1000px) rotateY(-6deg) rotate(-2deg);
+    transition:transform .22s ease;
+  }
+  .receipt-shell:hover{transform:perspective(1000px) rotateY(0deg) rotate(0deg) translateY(-6px);}
+  .receipt-shell::before{
+    background:linear-gradient(120deg, rgba(255,90,54,.24), transparent, rgba(110,231,249,.22));
+  }
+  .receipt-chip{background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 10px 24px rgba(255,90,54,.26);}
+  .receipt-chip.secondary{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.18);}
+  .receipt{background:linear-gradient(180deg,#fff,#fdfdfd); color:#111827; border-radius:16px;}
+  .receipt-badge{background:linear-gradient(135deg,var(--accent),var(--accent-2)); box-shadow:0 10px 20px rgba(255,90,54,.22);}
+
+  section{padding:86px 0; position:relative;}
+  .section-head h2{color:var(--text-light); text-shadow:0 8px 24px rgba(0,0,0,.16);}
+  .section-head p{color:rgba(255,255,255,.72);}
+
+  .pains{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));}
+  .pain-card{
+    background:linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+    border:1px solid rgba(255,255,255,.12); box-shadow:0 20px 45px rgba(0,0,0,.16);
+  }
+  .pain-card::before{background:linear-gradient(90deg,var(--accent),transparent);}
+  .pain-icon{background:rgba(255,255,255,.1);}
+  .pain-card h3,.feat-card h3,.step h3,.testi-author b{color:#fff;}
+  .pain-card p,.feat-card p,.step p,.testi p,.testi-author span,.faq-a,.offer p,.funnel-step .hint,.field label,.link-back{color:rgba(255,255,255,.72);}
+
+  .feat-card{
+    background:linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.07));
+    border:1px solid rgba(255,255,255,.12); box-shadow:0 18px 40px rgba(0,0,0,.16);
+  }
+  .feat-card:hover{box-shadow:0 22px 46px rgba(0,0,0,.22);}
+  .feat-card::before{background:linear-gradient(90deg, rgba(110,231,249,.9), rgba(255,90,54,.8));}
+  .feat-icon{background:linear-gradient(135deg, rgba(255,90,54,.24), rgba(110,231,249,.24)); color:#fff;}
+
+  .steps{background:linear-gradient(135deg, rgba(255,90,54,.12), rgba(110,231,249,.08)); border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08);}
+  .step-circle{background:linear-gradient(135deg,var(--accent),var(--accent-3)); box-shadow:0 12px 28px rgba(110,231,249,.16);}
+
+  .testi{background:linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.07)); border:1px solid rgba(255,255,255,.12); box-shadow:0 18px 40px rgba(0,0,0,.16);}
+  .stars{color:#ffb347;}
+  .avatar{background:linear-gradient(135deg, rgba(255,90,54,.24), rgba(110,231,249,.24));}
+
+  .offer{background:linear-gradient(135deg, rgba(255,90,54,.2), rgba(110,231,249,.12), rgba(4,8,18,.95)); border:1px solid rgba(255,255,255,.12); box-shadow:0 22px 50px rgba(0,0,0,.16);}
+  .offer::before{background:radial-gradient(circle, rgba(255,90,54,.23), transparent 70%);} 
+  .cd-box{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(8px);} 
+  .cd-box b{color:#fff;}
+  .price-card{background:linear-gradient(145deg, #ffffff, #f8fbff); color:var(--text-dark); box-shadow:0 16px 36px rgba(0,0,0,.16);} 
+  .price-tag{background:linear-gradient(135deg,var(--accent),var(--accent-2));}
+
+  .funnel{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));}
+  .funnel-box{background:linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.09)); border:1px solid rgba(255,255,255,.14); box-shadow:0 24px 70px rgba(0,0,0,.18);}
+  .funnel-progress{background:rgba(255,255,255,.06);} 
+  .funnel-progress .bar{background:rgba(255,255,255,.08);} 
+  .funnel-progress .bar.active{background:linear-gradient(90deg,var(--accent),var(--accent-3));}
+  .opt{border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.06); color:#fff;}
+  .opt:hover{border-color:rgba(255,179,71,.5); transform:translateY(-2px);} 
+  .opt.selected{border-color:rgba(255,90,54,.7); background:rgba(255,90,54,.16);} 
+  .field input{background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.16);} 
+  .field input::placeholder{color:rgba(255,255,255,.55);} 
+  .field input:focus{border-color:rgba(110,231,249,.7); box-shadow:0 0 0 3px rgba(110,231,249,.18);} 
+  .success-icon{background:linear-gradient(135deg, rgba(255,90,54,.2), rgba(110,231,249,.2));}
+
+  .faq-q{color:#fff;}
+  .faq-q .plus{color:#ffb347;}
+  footer{background:linear-gradient(180deg, rgba(4,8,18,.95), rgba(3,5,12,.98)); border-top:1px solid rgba(255,255,255,.08);} 
+  .float-wa{background:linear-gradient(135deg,#22c55e,#16a34a); box-shadow:0 16px 28px rgba(34,197,94,.24);} 
+  .sticky-cta{background:rgba(4,8,18,.9); border-top:1px solid rgba(255,255,255,.1);} 
+</style>
 </head>
 <body>
 
@@ -317,17 +537,21 @@
       </div>
     </div>
     <div class="receipt-wrap">
-      <div class="receipt">
-        <div class="receipt-badge">مباع بلا انترنت ✓</div>
-        <div class="receipt-head">
-          <b>SmartPOS</b>
-          <small>محل التاجر • وضعية أوفلاين</small>
+      <div class="receipt-shell">
+        <div class="receipt-chip">⚡ بيع بلا انقطاع</div>
+        <div class="receipt-chip secondary">🔒 آمن وموثوق</div>
+        <div class="receipt">
+          <div class="receipt-badge">مباع بلا انترنت ✓</div>
+          <div class="receipt-head">
+            <b>SmartPOS</b>
+            <small>محل التاجر • وضعية أوفلاين</small>
+          </div>
+          <div class="receipt-line"><span>قهوة + كرواسون</span><span>28.00</span></div>
+          <div class="receipt-line"><span>عصير برتقال</span><span>15.00</span></div>
+          <div class="receipt-line" id="rline3"><span>ساندويتش</span><span>22.00</span></div>
+          <div class="receipt-total"><span>المجموع</span><span id="rtotal">65.00 د.م</span></div>
+          <div class="receipt-live" id="rlive">مبيعات اليوم: 342 د.م</div>
         </div>
-        <div class="receipt-line"><span>قهوة + كرواسون</span><span>28.00</span></div>
-        <div class="receipt-line"><span>عصير برتقال</span><span>15.00</span></div>
-        <div class="receipt-line" id="rline3"><span>ساندويتش</span><span>22.00</span></div>
-        <div class="receipt-total"><span>المجموع</span><span id="rtotal">65.00 د.م</span></div>
-        <div class="receipt-live" id="rlive">مبيعات اليوم: 342 د.م</div>
       </div>
     </div>
   </div>
@@ -342,17 +566,17 @@
     </div>
     <div class="pain-grid">
       <div class="pain-card">
-        <div class="pain-icon">📡</div>
+        <div class="pain-icon"><svg viewBox="0 0 24 24"><path d="M4 12h3l2-4 4 8 2-4h5"/></svg></div>
         <h3>قطع الانترنت = ضياع البيع</h3>
         <p>ملي كيطيح الواي فاي، السيستيم كايتبلوكا ، و الكليان كايضيع ليه كلشي.</p>
       </div>
       <div class="pain-card">
-        <div class="pain-icon">⏱️</div>
+        <div class="pain-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l4 2"/></svg></div>
         <h3>التوقف فأوقات حرجة</h3>
         <p>غالبا الانقطاع كيوقع فالساعات لي فيهم الطلب كثير.</p>
       </div>
       <div class="pain-card">
-        <div class="pain-icon">🗂️</div>
+        <div class="pain-icon"><svg viewBox="0 0 24 24"><path d="M5 7h14v10H5z"/><path d="M8 7V5h8v2"/><path d="M9 12h6"/></svg></div>
         <h3>خوف على ضياع المعطيات</h3>
         <p>كتخاف تضيع عليك مبيعات ولا معطيات الزبناء ملي يوقع مشكل فالاتصال.</p>
       </div>
@@ -369,12 +593,12 @@
       <p>بلا ما تحتاج تكوين كبير، الفريق ديالك غادي يتعلم دغيا</p>
     </div>
     <div class="feat-grid">
-      <div class="feat-card"><div class="feat-num">1</div><h3>خدام بلا انترنت 100%</h3><p>البيع كيكمل عادي حتى فانقطاع الواي فاي، </p></div>
-      <div class="feat-card"><div class="feat-num">2</div><h3>سنكرونيزاسيون أوتوماتيكية</h3><p>ملي يرجع الاتصال، المعطيات كيرجعوا وحدهم بلا ما تدير والو.</p></div>
-      <div class="feat-card"><div class="feat-num">3</div><h3>حفظ آمن للمعطيات</h3><p>المبيعات محفوظين محليا، حتى ملي يوقع مشكل فالشبكة.</p></div>
-      <div class="feat-card"><div class="feat-num">4</div><h3>بيع سريع</h3><p>واجهة بسيطة، البيع كيتسجل فكليك وحدة.</p></div>
-      <div class="feat-card"><div class="feat-num">5</div><h3>فاتورة نظامية</h3><p>فواتير منظمة و جاهزة للطباعة.</p></div>
-      <div class="feat-card"><div class="feat-num">6</div><h3>دعم فني بالدارجة</h3><p>فريق دعم مغربي كيجاوبك بسرعة ملي عندك سؤال على الاتصال أو غيرو.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></div><h3>خدام بلا انترنت 100%</h3><p>البيع كيكمل عادي حتى فانقطاع الواي فاي، </p></div>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M6 7h12"/><path d="M6 12h12"/><path d="M6 17h8"/></svg></div><h3>سنكرونيزاسيون أوتوماتيكية</h3><p>ملي يرجع الاتصال، المعطيات كيرجعوا وحدهم بلا ما تدير والو.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8"/><path d="M8 13h5"/></svg></div><h3>حفظ آمن للمعطيات</h3><p>المبيعات محفوظين محليا، حتى ملي يوقع مشكل فالشبكة.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M6 8h12"/><path d="M6 12h8"/><path d="M6 16h10"/></svg></div><h3>بيع سريع</h3><p>واجهة بسيطة، البيع كيتسجل فكليك وحدة.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/><path d="M10 10h4"/><path d="M10 14h2"/></svg></div><h3>فاتورة نظامية</h3><p>فواتير منظمة و جاهزة للطباعة.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M7 7v10"/><path d="M17 7v10"/><path d="M9 10h6"/></svg></div><h3>دعم فني بالدارجة</h3><p>فريق دعم مغربي كيجاوبك بسرعة ملي عندك سؤال على الاتصال أو غيرو.</p></div>
     </div>
   </div>
 </section>
